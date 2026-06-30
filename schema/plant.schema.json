@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chevron.local/schemas/plant.schema.json",
+  "title": "Chevron Plant Inventory Record",
+  "description": "Schema for a single plant entry in data/inventory.json",
+  "type": "object",
+  "required": [
+    "plant_id",
+    "building",
+    "floor",
+    "area",
+    "detailed_location",
+    "plant_species",
+    "pot_type",
+    "pot_size",
+    "quantity",
+    "status",
+    "notes",
+    "date_added",
+    "last_updated",
+    "photos"
+  ],
+  "properties": {
+    "plant_id": {
+      "type": "string",
+      "pattern": "^PLT-[0-9]{4}$",
+      "description": "Permanent identifier. Never reuse or renumber."
+    },
+    "building": { "type": "string" },
+    "floor": { "type": "string" },
+    "area": { "type": "string" },
+    "detailed_location": { "type": "string" },
+    "plant_species": { "type": "string" },
+    "pot_type": { "type": "string" },
+    "pot_size": { "type": "string" },
+    "quantity": { "type": "integer", "minimum": 1 },
+    "status": {
+      "type": "string",
+      "enum": ["Active", "Needs Review", "Missing", "Moved", "Removed"]
+    },
+    "notes": { "type": "string" },
+    "date_added": { "type": "string", "format": "date-time" },
+    "last_updated": { "type": "string", "format": "date-time" },
+    "photos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["filename"],
+        "properties": {
+          "filename": { "type": "string" },
+          "stored_path": { "type": "string" },
+          "timestamp": { "type": ["string", "null"] },
+          "caption": { "type": "string" },
+          "gps_lat": { "type": ["number", "null"] },
+          "gps_lon": { "type": ["number", "null"] }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

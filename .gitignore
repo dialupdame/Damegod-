@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+
+# Data (track inventory JSON; ignore local DB if used)
+data/*.db
+data/*.db-journal
+photos/*
+!photos/.gitkeep
+exports/*
+!exports/.gitkeep
+
+# OS & editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
