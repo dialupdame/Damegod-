@@ -1,237 +1,103 @@
-# Damegod-# Chevron Plant Inventory System
+# Chevron Plant Inventory System
 
-We are starting this project from scratch.
+A **data-first** plant inventory for Chevron building sweeps. There is no app — you work with an AI agent (Cursor) to aggregate sweep data into structured JSON files.
 
-The goal is to build a mobile-first plant inventory system that I can use while walking Chevron buildings.
+## How It Works
 
-I am a Workplace Experience Coordinator (WEC) and perform regular building sweeps.
+1. Walk the building and take photos (add captions/locations in iPhone Photos if helpful).
+2. Drop photos in `photos/` and raw notes in `data/inbox/`.
+3. Tell the agent what you found — paste descriptions, reference photo filenames, or share sweep notes.
+4. The agent updates `data/inventory.json`, assigns Plant IDs, and validates the data.
+5. Export to CSV or JSON when you need reports.
 
-The inventory will eventually support:
+## Quick Start
 
-- Complete plant inventory
-- Plant health audits
-- Vendor coordination
-- Plant moves
-- Floor maps
-- Reporting
-- Microsoft integration
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
 
-However, DO NOT build everything immediately.
+# Check inventory stats
+plant-inventory dashboard
 
-Build this project in phases.
+# Validate data integrity
+plant-inventory validate
 
----
+# Export
+plant-inventory export csv -o exports/inventory.csv
+plant-inventory export json -o exports/inventory.json
+```
 
-## Phase 1 (Current Priority)
+## Project Structure
 
-Create a simple but scalable plant inventory.
+```
+├── AGENTS.md              # Instructions for AI agents (primary workflow)
+├── CONTRIBUTING.md
+├── data/
+│   ├── inventory.json     # Main inventory (source of truth)
+│   ├── id_sequence.json   # Next Plant ID counter
+│   ├── inbox/             # Drop unprocessed sweep notes here
+│   └── processed/         # Processed inbox files
+├── photos/                # Plant photos
+├── exports/               # Generated CSV/JSON exports
+├── schema/
+│   └── plant.schema.json
+├── scripts/               # Standalone utility scripts
+└── src/plant_inventory/   # Core logic modules
+    ├── json_store/        # JSON read/write (primary)
+    ├── inventory/         # Domain models
+    ├── photos/            # EXIF metadata extraction
+    ├── export/            # CSV/JSON export
+    ├── database/          # SQLite (optional, for future migration)
+    ├── mapping/           # Floor maps (Phase 4 placeholder)
+    └── future/            # Roadmap placeholders
+```
 
-The application must work well on my iPhone through Cursor.
+## Required Fields (per plant)
 
-The workflow should be:
-
-1. I walk the building.
-2. I take photos of plants.
-3. I add a caption/location using the iPhone photo description.
-4. I upload or select those photos.
-5. The app extracts the metadata.
-6. The app lets me verify/edit the information.
-7. The app assigns a Plant ID.
-8. The inventory is automatically updated.
-
----
-
-## Required Fields
-
-Plant ID
-
-Building
-
-Floor
-
-Area
-
-Detailed Location
-
-Plant Species
-
-Pot Type
-
-Pot Size
-
-Quantity
-
-Status
-
-Photo
-
-Notes
-
-Date Added
-
-Last Updated
-
----
+| Field | Description |
+|-------|-------------|
+| Plant ID | Permanent ID: `PLT-0001`, never reused |
+| Building | Building name |
+| Floor | Floor number or name |
+| Area | Zone within floor |
+| Detailed Location | Specific spot |
+| Plant Species | e.g. Snake Plant, Fiddle Leaf Fig |
+| Pot Type | e.g. Ceramic, Fiberglass |
+| Pot Size | e.g. Small, Medium, Large |
+| Quantity | Number of plants in this record |
+| Status | Active, Needs Review, Missing, Moved, Removed |
+| Photo(s) | Filename, timestamp, caption, GPS |
+| Notes | Free text |
+| Date Added | ISO timestamp |
+| Last Updated | ISO timestamp |
 
 ## Plant ID Rules
 
-Generate IDs like:
+- Format: `PLT-0001`, `PLT-0002`, …
+- **Never reuse** IDs, even if a plant is removed.
+- **Never renumber** existing IDs.
+- Plants move; locations change; **Plant IDs never change**.
 
-PLT-0001
+## Phase Roadmap
 
-PLT-0002
-
-PLT-0003
-
-Never reuse IDs.
-
-Never renumber IDs.
-
-Plants move.
-
-Locations change.
-
-Plant IDs never change.
-
----
-
-## Mobile UX
-
-Optimize entirely for iPhone.
-
-Large buttons.
-
-Minimal typing.
-
-Support camera uploads.
-
-Support multiple photos.
-
-Easy editing while walking.
-
-Offline friendly if possible.
-
----
-
-## Data Storage
-
-For now use JSON or SQLite.
-
-Design the data layer so it can later migrate to:
-
-- Microsoft Lists
-- SharePoint
-- SQL
-- CSV Export
-
----
-
-## Photos
-
-Every plant should support multiple photos.
-
-Store:
-
-Photo filename
-
-Timestamp
-
-Caption
-
-GPS if available
-
----
-
-## Dashboard
-
-Simple statistics:
-
-Total Plants
-
-Plants by Building
-
-Plants by Floor
-
-Recently Added
-
-Plants Missing Photos
-
----
+| Phase | Feature | Status |
+|-------|---------|--------|
+| 1 | Plant inventory (JSON + agent aggregation) | **Current** |
+| 2 | Plant health tracker | Planned |
+| 3 | Vendor visits, move history | Planned |
+| 4 | Interactive floor maps, QR codes | Planned |
+| 5 | Microsoft Graph, SharePoint, Power BI | Planned |
 
 ## Export
 
-Support:
+```bash
+plant-inventory export csv -o exports/inventory.csv
+plant-inventory export json -o exports/inventory.json
+```
 
-CSV
+Excel export is planned for a future phase.
 
-JSON
+## License
 
-Future Excel export
-
----
-
-## Architecture
-
-Use clean architecture.
-
-Separate:
-
-UI
-
-Database
-
-Photo Processing
-
-Inventory Logic
-
-Export Logic
-
-Future Mapping
-
----
-
-## Folder Structure
-
-Create a professional project structure.
-
-Include:
-
-README.md
-
-AGENTS.md
-
-CONTRIBUTING.md
-
----
-
-## Future Roadmap
-
-Leave placeholders for:
-
-Plant Health Tracker
-
-Vendor Visits
-
-Move History
-
-Interactive Floor Maps
-
-QR Codes
-
-Microsoft Graph Integration
-
-Copilot Integration
-
-Power BI Dashboard
-
----
-
-## Important
-
-Do not overcomplicate Version 1.
-
-The first version should simply allow me to inventory plants quickly while walking the building.
-
-Once the inventory is complete we will build the health tracking system.
-
-Begin by creating the project structure, documentation, and the first working inventory application.
+MIT

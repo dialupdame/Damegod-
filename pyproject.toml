@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chevron-plant-inventory"
+version = "0.1.0"
+description = "CLI plant inventory system for Chevron building sweeps"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Chevron WEC Team" }]
+dependencies = [
+    "Pillow>=10.0.0",
+    "pillow-heif>=0.16.0",
+    "exifread>=3.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0.0"]
+
+[project.scripts]
+plant-inventory = "plant_inventory.cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
